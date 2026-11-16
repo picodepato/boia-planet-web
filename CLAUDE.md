@@ -32,7 +32,7 @@ Un agente nuevo lee, en este orden:
 
 Fuente de requisitos, en este orden de precedencia:
 
-1. `docs/DECISIONES.md` — decisiones vigentes (D-01 a D-25) y preguntas
+1. `docs/DECISIONES.md` — decisiones vigentes (D-01 a D-26) y preguntas
    abiertas a Álvaro. Prevalece sobre todo lo demás.
 2. `docs/spec/` — especificación consolidada v15. Un requisito, un ID, un
    sitio (`09-requisitos.md`). El estado de cada REQ (HECHO, PARCIAL, FALTA,
@@ -48,7 +48,9 @@ de ~10 tareas grandes (T00, T01…, la numeración sigue entre planes) que la
 skill `/orchestrator` (`.claude/skills/orchestrator/`; qué necesita, en
 `.claude/skills/README.md`) planifica con Álvaro y
 corre con agentes en worktrees, integrando cada tarea en `main` con sus
-pruebas. Los planes 001–032 están terminados.
+pruebas. Los planes 001–048 están terminados, salvo el 035 (subir a Next 16),
+que es un borrador pendiente de aprobar. El siguiente plan es el 049 y su
+primera tarea, T331.
 
 - Cada tarea deja su sección arriba de `ESTADO.md` (`## <fecha> — plan NNN
   Txx: <título>`: qué existe, comandos con su resultado, pendiente).

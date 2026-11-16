@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["demo"],
+      "env": { "PORT": "3100" },
+      "port": 3100,
+      "autoPort": false
+    },
+    {
+      "name": "web-3101",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["demo"],
+      "env": { "PORT": "3101" },
+      "port": 3101,
+      "autoPort": false
+    }
+  ]
+}

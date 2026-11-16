@@ -35,3 +35,13 @@ apps/web/public/version.json
 
 .vercel
 .env*
+
+# archivos locales de Álvaro y restos antiguos, fuera de git a propósito
+# (ver docs/TRASPASO.md, «Cosas que conviene saber»)
+/reunion/
+/output/
+apps/web/public/atlas/
+# registros y salidas sueltas de sesiones de Claude
+/e[0-9].log
+.claude/*.out
+.claude/scratch_*
