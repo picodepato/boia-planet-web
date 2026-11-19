@@ -4,6 +4,49 @@ Dónde quedó el repo al cerrar la última sesión. Una sección por encargo, la
 más nueva arriba: `## <fecha> — encargo NN: <título>`. Se lee después de los
 documentos base y se actualiza al cerrar cada sesión.
 
+## 2026-11-19 — fuera de plan: el QR del Carnet a pantalla completa
+
+Por qué: en la última fiesta costó leer los QR en la puerta: el del Carnet
+ocupa una quinta parte de la tarjeta, no se podía ampliar y tocarlo giraba
+la tarjeta.
+
+Qué existe:
+- El QR del anverso es un botón (`carnet-qr`, «Ampliar el QR a pantalla
+  completa»): tocarlo no gira la tarjeta, abre `QrFullscreen`
+  (`lib/mundo/carnet/qr-fullscreen.tsx`): una capa blanca en `document.body`
+  (fuera de la tarjeta, que gira en 3D), z-index 2000, con el mismo QR tan
+  grande como quepa (`min(88vw, 100dvh − 220px, 640px)`), el apodo y, en el
+  propio, «Sube el brillo de la pantalla y enséñalo en la puerta.»
+- Pide pantalla completa de verdad donde se puede (Android; en iPhone no
+  hay, se queda la capa) y Wake Lock para que la pantalla no se apague.
+- Se cierra tocando en cualquier sitio, con «Cerrar», con Escape (en
+  captura, para que no cierre también la hoja del Carnet en /mar) o al salir
+  de la pantalla completa (el «atrás» de Android). El foco vuelve al QR.
+- Vale en todos los sitios de la tarjeta: /carnet, la hoja de /mar, /sello y
+  el Carnet público de otro (ahí sin el consejo del brillo).
+- Textos nuevos `carnet.qr.open|hint|close` (`es-carnet.ts`), `muestra`.
+- De paso: `guestlist.test.ts` «apuntarse… en Halloween» fallaba por la
+  fecha (la lista cerró el 31-10 a las 22:30); ahora fija el reloj al 25-10.
+  `carnet.spec.ts` «modo local» esperaba nº «—», antiguo desde T282 (el
+  primer Carnet local lleva el 10): espera «0010».
+
+Comandos:
+- `vitest run --exclude '**/packages/db/**' --testTimeout=30000` → 361
+  archivos, 3260 pasan, 1 omitida (antes del arreglo de la fecha, 1 fallaba).
+- `E2E_PORT=3117 pnpm e2e carnet.spec.ts --workers=2` → 6 pasan (móvil y
+  escritorio): tocar el QR no gira la tarjeta, lo abre grande con el mismo
+  enlace, Escape y «Cerrar» lo cierran; en /mar, Escape no cierra la hoja.
+- Probado a mano en el navegador a 375 × 812: la capa entra en pantalla
+  completa y Escape la cierra con la tarjeta de frente.
+- `pnpm typecheck` → 0. `pnpm lint` → 0. `sh tools/spec/checks.sh` → OK.
+  `pnpm build` → 0, landing 199,1 / 200,0 kB.
+
+Pendiente:
+- Probarlo en la puerta con móviles reales (Android y iPhone) y el lector.
+- El QR en el correo al apuntarse a la lista: hoy la web no manda ningún
+  correo al apuntarse (sólo el del código del Carnet). Hace falta un envío
+  desde el servidor y una clave de API de Brevo; lo decide Álvaro.
+
 ## 2026-10-24 — plan 048 T330: Presentation video must not download on load
 
 Qué existe:

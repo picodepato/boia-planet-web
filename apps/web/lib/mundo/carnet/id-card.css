@@ -199,13 +199,91 @@
   width: 21cqw;
   height: 21cqw;
   padding: 1.3cqw;
+  border: 0;
   border-radius: var(--radius);
   background: #fff;
   line-height: 0;
+  /* Es un botón: tocarlo lo amplía a pantalla completa (no gira la tarjeta). */
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.idc-qr:focus-visible {
+  outline: 0.6cqw solid var(--idc-ink, #1b1440);
+  outline-offset: 0.5cqw;
 }
 .idc-qr svg {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+/* El QR a pantalla completa (qr-fullscreen.tsx): blanco, por encima de todo. */
+.idc-qrfull {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #fff;
+  color: #000;
+  text-align: center;
+  cursor: zoom-out;
+  animation: idc-qrfull-in 160ms ease-out;
+}
+.idc-qrfull__qr {
+  /* La zona tranquila del QR la da el blanco de alrededor. */
+  width: min(88vw, 100vh - 220px, 640px);
+  width: min(88vw, 100dvh - 220px, 640px);
+  min-width: 200px;
+  line-height: 0;
+}
+.idc-qrfull__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.idc-qrfull__name {
+  margin: 8px 0 0;
+  font-family: var(--font-title, inherit);
+  font-size: clamp(20px, 5vmin, 40px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.idc-qrfull__hint {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.idc-qrfull__close {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 28px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.idc-qrfull__close:focus-visible {
+  outline: 3px solid #36278a;
+  outline-offset: 3px;
+}
+@keyframes idc-qrfull-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idc-qrfull {
+    animation: none;
+  }
 }
 .idc-mrz {
   position: absolute;

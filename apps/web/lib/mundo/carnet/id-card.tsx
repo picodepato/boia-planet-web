@@ -13,6 +13,7 @@ import {
   sinceShort,
 } from './id-card-model';
 import { QrCode } from './qr-code';
+import { QrFullscreen } from './qr-fullscreen';
 import { ArtistStamp, RubberStamp, stampLabel } from './stamp';
 import './id-card.css';
 
@@ -25,6 +26,8 @@ import './id-card.css';
  *
  * - El botón «Ver sellos / Ver anverso» gira la tarjeta; tocar la tarjeta es
  *   un atajo. La cara oculta va `inert` y una región educada dice la cara.
+ * - Tocar el QR no la gira: lo abre a pantalla completa (`QrFullscreen`),
+ *   para que en la puerta se lea bien.
  * - `fresh`: el sello que acaba de caer (se ve el reverso y cae con su
  *   animación; con movimiento reducido, un fundido).
  */
@@ -51,7 +54,13 @@ export interface CardView {
 
 export type CardFace = 'front' | 'back';
 
-function Front({ card }: { card: CardView }) {
+function qrLabel(card: CardView): string {
+  return card.isMine
+    ? t('carnet.card.qrAlt')
+    : t('carnet.card.qrAltOther', { nickname: card.nickname });
+}
+
+function Front({ card, onOpenQr }: { card: CardView; onOpenQr: () => void }) {
   const avatar = neutralAvatar(card.avatarKey);
   const photo = card.photoModerated ? null : card.avatarImage;
   const [m1, m2] = mrzLines({
@@ -120,16 +129,20 @@ function Front({ card }: { card: CardView }) {
       <span className="idc-seal" aria-hidden="true" />
       {card.artist ? <ArtistStamp className="idc-artist" /> : null}
       {card.publicUrl ? (
-        <div className="idc-qr">
-          <QrCode
-            text={card.publicUrl}
-            label={
-              card.isMine
-                ? t('carnet.card.qrAlt')
-                : t('carnet.card.qrAltOther', { nickname: card.nickname })
-            }
-          />
-        </div>
+        <button
+          type="button"
+          className="idc-qr"
+          data-testid="carnet-qr"
+          aria-label={t('carnet.qr.open')}
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            // Tocar la tarjeta la gira; tocar el QR lo amplía.
+            e.stopPropagation();
+            onOpenQr();
+          }}
+        >
+          <QrCode text={card.publicUrl} label={qrLabel(card)} />
+        </button>
       ) : null}
       <p className="idc-mrz" aria-hidden="true">
         {m1}
@@ -231,6 +244,7 @@ export function IdCard({
 }) {
   const [face, setFace] = useState<CardFace>(fresh ? 'back' : initialFace);
   const [announce, setAnnounce] = useState('');
+  const [qrOpen, setQrOpen] = useState(false);
   const id = useId();
   const lastFresh = useRef<string | null>(null);
   const onFace = useRef(onFaceChange);
@@ -277,7 +291,7 @@ export function IdCard({
         onClick={flip}
       >
         <div className="idc-face idc-front" inert={face !== 'front'} data-testid="carnet-anverso">
-          <Front card={card} />
+          <Front card={card} onOpenQr={() => setQrOpen(true)} />
         </div>
         <div className="idc-face idc-back" inert={face !== 'back'} data-testid="carnet-reverso">
           <Back card={card} fresh={fresh} />
@@ -308,6 +322,15 @@ export function IdCard({
         {announce}
       </p>
       {below}
+      {qrOpen && card.publicUrl ? (
+        <QrFullscreen
+          text={card.publicUrl}
+          label={qrLabel(card)}
+          nickname={card.nickname}
+          isMine={card.isMine}
+          onClose={() => setQrOpen(false)}
+        />
+      ) : null}
     </section>
   );
 }

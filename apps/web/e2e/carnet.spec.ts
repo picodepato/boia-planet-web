@@ -61,9 +61,18 @@ test('modo local: el Carnet se crea sin pedir email', async ({ page }, info) => 
   await carnet.getByTestId('carnet-apodo-input').fill(`Local ${info.project.name}`);
   await carnet.getByTestId('carnet-guardar').click();
   await expect(carnet.getByTestId('carnet-apodo')).toHaveText(`Local ${info.project.name}`);
-  // T91: sin servidor no hay nº de miembro ni sellos por QR («Escanear sello»).
-  await expect(carnet.getByTestId('carnet-numero')).toHaveText(t('carnet.card.noNumber'));
+  // T282: sin servidor, el primer Carnet de este navegador lleva el nº 10;
+  // T91: no hay sellos por QR («Escanear sello»).
+  await expect(carnet.getByTestId('carnet-numero')).toHaveText('0010');
   await expect(carnet.getByTestId('carnet-escanear')).toHaveCount(0);
+  // El QR propio a pantalla completa, con el consejo del brillo; Escape lo
+  // cierra a él y no a la hoja del Carnet.
+  await carnet.getByTestId('carnet-qr').click();
+  const big = page.getByTestId('carnet-qr-grande');
+  await expect(big).toContainText(t('carnet.qr.hint'));
+  await page.keyboard.press('Escape');
+  await expect(big).toHaveCount(0);
+  await expect(carnet).toBeVisible();
   await expect(page.getByTestId('acceso')).toHaveCount(0);
   await expect(page.getByTestId('cuenta')).toHaveCount(0);
   await expect(page.locator('#boia-cuenta-capa')).toHaveCount(0);
@@ -105,6 +114,25 @@ test('la tarjeta: anverso, girar, el sello de la compra de prueba en el reverso'
   await expect(card.getByTestId('carnet-anverso')).not.toHaveAttribute('inert', /.*/);
   await expect(card.getByTestId('carnet-reverso')).toHaveAttribute('inert', /.*/);
   await expect(card.getByTestId('carnet-girar')).toHaveText(new RegExp(t('carnet.flip.toBack')));
+
+  // Tocar el QR no gira la tarjeta: lo abre a pantalla completa, con el
+  // mismo enlace; se cierra con Escape o tocando en cualquier sitio.
+  const qrUrl = await card.locator('[data-qr]').getAttribute('data-qr');
+  await card.getByTestId('carnet-qr').click();
+  const big = page.getByTestId('carnet-qr-grande');
+  await expect(big).toBeVisible();
+  await expect(big.locator('[data-qr]')).toHaveAttribute('data-qr', qrUrl!);
+  await expect(big).toContainText(nickname);
+  const box = (await big.locator('svg').boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.width).toBeGreaterThan(Math.min(viewport.width, viewport.height) * 0.5);
+  await page.keyboard.press('Escape');
+  await expect(big).toHaveCount(0);
+  await expect(card).toHaveAttribute('data-cara', 'front');
+  await card.getByTestId('carnet-qr').click();
+  await page.getByTestId('carnet-qr-cerrar').click();
+  await expect(page.getByTestId('carnet-qr-grande')).toHaveCount(0);
+  await expect(card).toHaveAttribute('data-cara', 'front');
 
   await card.getByTestId('carnet-girar').click();
   await expect(card).toHaveAttribute('data-cara', 'back');

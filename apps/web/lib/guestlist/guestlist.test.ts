@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { RPC_REJECTIONS } from '@boia/db/rpc';
 import { createLocalRepository, HALLOWEEN_EVENT_ID } from '@boia/store';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BoiaSupabase } from '../supabase/browser';
 import {
   adminError,
@@ -227,7 +227,14 @@ describe('con cuentas (RPC)', () => {
 });
 
 describe('la demo (sin Supabase)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('apuntarse con el Carnet de este navegador en Halloween', async () => {
+    // Antes de que cierre la lista (22:30 del 31 de octubre, Madrid).
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-25T12:00:00Z'));
     const repo = createLocalRepository({ storage: null, watch: false });
     await repo.carnet.create({ nickname: 'Demo Lista' });
     const gl = localGuestList(repo);

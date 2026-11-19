@@ -145,6 +145,10 @@ describe('el QR del anverso', () => {
     const html = renderToStaticMarkup(createElement(IdCard, { card }));
     expect(html).toContain(`data-qr="${card.publicUrl}"`);
     expect(html).toContain(t('carnet.card.qrAltOther', { nickname: crew.nickname }));
+    // Tocar el QR lo amplía a pantalla completa: es un botón, cerrado al empezar.
+    expect(html).toMatch(/<button[^>]*class="idc-qr"[^>]*data-testid="carnet-qr"/);
+    expect(html).toContain(`aria-label="${t('carnet.qr.open')}"`);
+    expect(html).not.toContain('carnet-qr-grande');
     // Un miembro de muestra lleva el sobreimpreso.
     expect(html).toContain(t('carnet.card.specimen'));
   });

@@ -17,6 +17,10 @@ export const esCarnet = {
   'carnet.card.since': 'Miembro desde',
   'carnet.card.qrAlt': 'QR de tu Carnet público',
   'carnet.card.qrAltOther': 'QR del Carnet de {nickname}',
+  // El QR a pantalla completa al tocarlo (para la puerta, muestra)
+  'carnet.qr.open': 'Ampliar el QR a pantalla completa',
+  'carnet.qr.hint': 'Sube el brillo de la pantalla y enséñalo en la puerta.',
+  'carnet.qr.close': 'Cerrar',
   'carnet.card.specimen': 'MUESTRA',
   'carnet.card.noNumber': '—',
   // Sello de goma «ARTISTA» en el anverso (plan 016 T186, muestra)
