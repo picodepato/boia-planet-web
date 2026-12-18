@@ -47,6 +47,12 @@ export const priorityEventBlockSchema = z.object({
   type: z.literal('priority_event'),
   /** Evento elegido por el Admin; si no está vigente se resuelve otro (REQ-COM-009). */
   eventId: z.string().optional(),
+  /**
+   * Otros eventos que se destacan junto a él, p. ej. las dos fiestas del
+   * mismo día (Nochevieja de día y de noche, Álvaro 2026-12-18). Se ven sólo
+   * mientras siguen vigentes, todos por orden de hora.
+   */
+  alsoEventIds: z.array(z.string()).default([]),
 });
 
 export const upcomingEventsBlockSchema = z.object({

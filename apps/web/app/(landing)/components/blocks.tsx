@@ -264,15 +264,18 @@ export function BlockView({
         <section className="section" aria-labelledby="priority-title" data-block={block.id}>
           <div className="section__inner">
             <SectionHead id="priority-title" title={t('priority.heading')} />
-            <EventCard
-              event={block.event}
-              artists={artists}
-              buyable={buyable.has(block.event.id)}
-              source="priority_event"
-              featured
-              display
-              poster
-            />
+            {block.events.map((e) => (
+              <EventCard
+                key={e.id}
+                event={e}
+                artists={artists}
+                buyable={buyable.has(e.id)}
+                source="priority_event"
+                featured
+                display
+                poster
+              />
+            ))}
           </div>
         </section>
       );

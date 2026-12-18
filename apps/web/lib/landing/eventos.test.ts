@@ -369,3 +369,25 @@ describe('«Fotos y eventos» (REQ-COM-031)', () => {
     expect(resolveBlock(block, none, NOW)).toBeNull();
   });
 });
+
+describe('el bloque del próximo evento con dos fiestas (Nochevieja, 2026-12-18)', () => {
+  it('enseña los dos carteles, por orden de hora, y no los repite en próximos eventos', () => {
+    const now = new Date('2026-12-18T12:00:00+01:00');
+    const view = resolveHome(SAMPLE_CONTENT, now);
+    const priority = view.main.find((b) => b.type === 'priority_event');
+    expect(priority?.type === 'priority_event' && priority.events.map((e) => e.id)).toEqual([
+      'nochevieja-daytime-2026',
+      NOCHEVIEJA_EVENT_ID,
+    ]);
+    const upcoming = view.main.find((b) => b.type === 'upcoming_events');
+    const ids = upcoming?.type === 'upcoming_events' ? upcoming.events.map((e) => e.id) : [];
+    expect(ids).not.toContain(NOCHEVIEJA_EVENT_ID);
+    expect(ids).not.toContain('nochevieja-daytime-2026');
+    // Pasada la fiesta de día, sólo queda la de la noche.
+    const later = resolveHome(SAMPLE_CONTENT, new Date('2026-12-31T18:00:00+01:00'));
+    const band = later.main.find((b) => b.type === 'priority_event');
+    expect(band?.type === 'priority_event' && band.events.map((e) => e.id)).toEqual([
+      NOCHEVIEJA_EVENT_ID,
+    ]);
+  });
+});

@@ -110,7 +110,7 @@ const FIXTURE: RealContent = {
     ]),
   },
   artistPhotos: sampleTrio,
-  eventPosters: [NOCHEVIEJA_EVENT_ID],
+  eventPosters: [NOCHEVIEJA_EVENT_ID, 'nochevieja-daytime-2026'],
 };
 
 const hrefs = (html: string) => [...html.matchAll(/ href="([^"]+)"/g)].map((m) => m[1]!);

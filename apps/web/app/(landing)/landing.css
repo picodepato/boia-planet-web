@@ -1121,6 +1121,11 @@ html[data-intro-act='landing'] {
   border-color: var(--orange);
 }
 
+/* Dos fiestas destacadas a la vez (Nochevieja de día y de noche). */
+.event-card--featured + .event-card--featured {
+  margin-top: 40px;
+}
+
 .event-card__meta {
   display: flex;
   flex-wrap: wrap;

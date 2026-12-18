@@ -1,5 +1,6 @@
 import {
   buyButtonShown,
+  canBePriority,
   commonIslandId,
   effectiveEvents,
   hasActivePromotion,
@@ -24,7 +25,7 @@ import { shuffledOrder } from './rotation';
  */
 export type ResolvedBlock =
   | (HomeBlockOf<'hero'> & { hasPromotions: boolean })
-  | (HomeBlockOf<'priority_event'> & { event: BoiaEvent })
+  | (HomeBlockOf<'priority_event'> & { event: BoiaEvent; events: BoiaEvent[] })
   | (HomeBlockOf<'upcoming_events'> & { events: BoiaEvent[] })
   | HomeBlockOf<'carnet'>
   | (HomeBlockOf<'artists'> & { rotation: Artist[]; alphabetical: Artist[] })
@@ -75,13 +76,15 @@ export function resolveBlock(
 
     case 'priority_event': {
       const event = resolvePriorityEvent(content.events, block.eventId, now);
-      return event ? { ...block, event } : null;
+      return event ? { ...block, event, events: priorityEvents(block, event, content, now) } : null;
     }
 
     case 'upcoming_events': {
-      // Si el bloque del evento prioritario se ve, no se repite en la lista.
-      const priority = shownPriorityEvent(content, now);
-      const exclude = priority ? [...block.excludeEventIds, priority.id] : block.excludeEventIds;
+      // Si el bloque del evento prioritario se ve, sus eventos no se repiten en la lista.
+      const exclude = [
+        ...block.excludeEventIds,
+        ...shownPriorityEvents(content, now).map((e) => e.id),
+      ];
       const events = upcomingEvents(content.events, now, exclude).slice(0, block.limit);
       return events.length > 0 ? { ...block, events } : null;
     }
@@ -135,6 +138,32 @@ export function resolveBlock(
     case 'footer':
       return block;
   }
+}
+
+/**
+ * Los eventos del bloque prioritario: el prioritario y los que se destacan
+ * con él (`alsoEventIds`) mientras sigan vigentes, por orden de hora.
+ */
+function priorityEvents(
+  block: HomeBlockOf<'priority_event'>,
+  event: BoiaEvent,
+  content: HomeContent,
+  now: Date,
+): BoiaEvent[] {
+  const also = upcomingEvents(content.events, now).filter(
+    (e) => e.id !== event.id && block.alsoEventIds.includes(e.id) && canBePriority(e, now),
+  );
+  return [event, ...also].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+}
+
+/** Los eventos que enseña el bloque prioritario, si el bloque está activo. */
+export function shownPriorityEvents(content: HomeContent, now: Date): BoiaEvent[] {
+  const block = content.blocks.find(
+    (b): b is HomeBlockOf<'priority_event'> => b.type === 'priority_event',
+  );
+  if (!block || !isBlockScheduled(block, now)) return [];
+  const event = resolvePriorityEvent(content.events, block.eventId, now);
+  return event ? priorityEvents(block, event, content, now) : [];
 }
 
 /** Evento prioritario tal y como lo muestra su bloque, si el bloque está activo. */

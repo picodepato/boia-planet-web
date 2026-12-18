@@ -15,8 +15,7 @@ documentos base y se actualiza al cerrar cada sesión.
   está en la lista de artistas; los otros dos van en la descripción). Sin
   isla propia, sin precio ni botón de compra.
 - `nochevieja-2026`, ahora «NOCHEVIEJA · BOIA IN THE CLUB»: Kiki García
-  (plaza San Cristóbal), después de las campanadas (`startsAt` 01-01 00:30;
-  fin 06:00, de muestra), 15 € con copa premium en lista (precio real), en
+  (plaza San Cristóbal), después de las campanadas, de 00:00 a 04:00 del 1 de enero, 15 € con copa premium en lista (precio real), en
   lista con tope 100, abierta y sin hora de cierre. Spowy b2b RKVX y Koko
   b2b Stonzze. Sigue en la Isla de Nochevieja y es el evento destacado de
   la home (antes, Halloween).
@@ -27,9 +26,13 @@ documentos base y se actualiza al cerrar cada sesión.
   caducaron); el de la Fiestera ya no nombra Nochevieja.
 - `supabase/seeds/20261218100100_nochevieja_lista.sql`: la lista de
   Nochevieja (tope 100, abierta) y `tickets_not_yet` a false. Aplicada en
-  `boia-planet-dev`; **en producción falta**: o se aplica esa semilla, o
-  Admin → la lista de Nochevieja: activar, tope 100, abierta. Hasta
-  entonces la ficha dice «Solo en puerta» en vez de «Apuntarse en la lista».
+  `boia-planet-dev` y, con el sí de Álvaro (2026-12-18), en producción
+  desde el SQL Editor: lista activa (100, abierta), `tickets_not_yet`
+  false y la fila de `nochevieja-2026` de 00:00 a 04:00 (Madrid).
+- El bloque «Próximo evento» admite `alsoEventIds`: otros eventos que se
+  destacan junto al elegido mientras siguen vigentes, por orden de hora.
+  La home enseña así los dos carteles del 31 (no se repiten en «Próximos
+  eventos»). El Admin aún no edita ese campo: va en el contenido.
 
 **Comandos**: vitest (excl. db) 361 archivos, 3261 pasando y 1 omitida;
 `pnpm typecheck`, `pnpm lint`, `tools/spec/checks.sh` y `pnpm build`

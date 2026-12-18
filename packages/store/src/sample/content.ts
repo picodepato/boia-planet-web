@@ -77,7 +77,14 @@ export function sampleHomeBlocks(real: RealContent = REAL_CONTENT): AreaInput<'h
       // §37.11, frase de trabajo. [pendiente Álvaro]
       positioning: 'Música sin un único género. Cultura sin un único formato.',
     },
-    { id: 'priority', type: 'priority_event', visible: true, eventId: 'nochevieja-2026' },
+    // Nochevieja de noche y de día, los dos carteles (Álvaro, 2026-12-18).
+    {
+      id: 'priority',
+      type: 'priority_event',
+      visible: true,
+      eventId: 'nochevieja-2026',
+      alsoEventIds: ['nochevieja-daytime-2026'],
+    },
     { id: 'upcoming', type: 'upcoming_events', visible: true, limit: 6 },
     // «Sácate el Carnet» (plan 030 T288): el Carnet, necesario para entrar, y el WhatsApp.
     { id: 'carnet', type: 'carnet', visible: true },
@@ -232,9 +239,9 @@ const BASE_EVENTS: AreaInput<'events'>[] = [
     name: 'NOCHEVIEJA · BOIA IN THE CLUB',
     format: 'satelite',
     series: 'boia-club',
-    // «Después de las campanadas»: la hora de fin es de muestra.
-    startsAt: '2027-01-01T00:30:00+01:00',
-    endsAt: '2027-01-01T06:00:00+01:00',
+    // Después de las campanadas, de 00:00 a 04:00 (Álvaro, 2026-12-18).
+    startsAt: '2027-01-01T00:00:00+01:00',
+    endsAt: '2027-01-01T04:00:00+01:00',
     timeZone: 'Europe/Madrid',
     placeLabel: 'Kiki García · Plaza San Cristóbal, Alicante',
     state: 'on_sale',
