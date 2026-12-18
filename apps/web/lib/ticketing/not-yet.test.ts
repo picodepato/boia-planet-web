@@ -52,15 +52,16 @@ describe('«Tickets todavía no disponibles» (T292)', () => {
     expect(t('ticketing.notYet')).toBe(MESSAGE);
   });
 
-  it('ALL DAY BOIA y Nochevieja: no se compran, pero llevan el botón; Halloween, igual que antes', () => {
-    for (const e of [sonido, nochevieja]) {
-      expect(e.ticketsNotYet, e.id).toBe(true);
-      expect(canBuy(e, NOW), e.id).toBe(false);
-      expect(buyButtonShown(e, NOW), e.id).toBe(true);
+  it('ALL DAY BOIA: no se compra, pero lleva el botón; Halloween y Nochevieja (en lista), igual que antes', () => {
+    expect(sonido.ticketsNotYet).toBe(true);
+    expect(canBuy(sonido, NOW)).toBe(false);
+    expect(buyButtonShown(sonido, NOW)).toBe(true);
+    // Nochevieja va en lista desde el 2026-12-18: puerta y lista, como Halloween.
+    for (const e of [halloween, nochevieja]) {
+      expect(e.ticketsNotYet, e.id).toBe(false);
+      expect(canBuy(e, NOW), e.id).toBe(true);
+      expect(e.boxOfficeOnly, e.id).toBeDefined();
     }
-    expect(halloween.ticketsNotYet).toBe(false);
-    expect(canBuy(halloween, NOW)).toBe(true);
-    expect(halloween.boxOfficeOnly).toBeDefined();
   });
 
   it('sin JavaScript: el botón despliega el aviso y no hay enlace a la ticketera', () => {
@@ -132,7 +133,7 @@ describe('«Tickets todavía no disponibles» (T292)', () => {
     const mar = worldTickets(SAMPLE_CONTENT, NOW, () => null);
     expect(mar.entries.find((x) => x.event.id === sonido.id)?.buyable).toBe(true);
     expect(marPurchase(sonido)).toBe('not_yet');
-    expect(marPurchase(nochevieja)).toBe('not_yet');
+    expect(marPurchase(nochevieja)).toBe('guest_list');
     expect(marPurchase(halloween)).toBe('guest_list');
     expect(marPurchase(withoutGuestList(halloween))).toBe('box_office');
     expect(marPurchase({ ...sonido, ticketsNotYet: false })).toBe('checkout');

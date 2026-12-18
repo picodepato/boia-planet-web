@@ -9,6 +9,7 @@ import {
   artistPhotoPath,
   eventPosterPath,
   HALLOWEEN_EVENT_ID,
+  NOCHEVIEJA_EVENT_ID,
   REAL_CONTENT,
   SAMPLE_ALBUMS,
   SAMPLE_PHOTOS,
@@ -109,7 +110,7 @@ const FIXTURE: RealContent = {
     ]),
   },
   artistPhotos: sampleTrio,
-  eventPosters: [HALLOWEEN_EVENT_ID],
+  eventPosters: [NOCHEVIEJA_EVENT_ID],
 };
 
 const hrefs = (html: string) => [...html.matchAll(/ href="([^"]+)"/g)].map((m) => m[1]!);
@@ -141,7 +142,7 @@ describe('the landing ready for real content (plan 007 T82)', () => {
 
     // P19: the poster in the priority event's slot, no placeholder.
     const priority = priorityBand(html);
-    expect(priority).toContain(`src="${eventPosterPath(HALLOWEEN_EVENT_ID)}"`);
+    expect(priority).toContain(`src="${eventPosterPath(NOCHEVIEJA_EVENT_ID)}"`);
     expect(priority).not.toContain(t('priority.posterSoon'));
 
     // P17: the photos of the first trio in the band, and of everyone with one in /artistas.
@@ -165,11 +166,11 @@ describe('the landing ready for real content (plan 007 T82)', () => {
     expect(shown).toContain(l.artistSpotify[sampleTrio[1]!]);
     expect(shown.filter(isSampleLink)).toEqual([]);
     expect(anchors(html).filter(marked)).toEqual([]);
-    // Halloween sells only at the box office (plan 017 T199) and goes on a
+    // Nochevieja, like Halloween, sells only at the door and goes on a
     // guest list (plan 034 T309): no ticket link, «Apuntarse en la lista» instead.
     // An online event keeps the real no-JS link of «Comprar».
-    expect(priority).not.toContain(`href="${l.tickets[HALLOWEEN_EVENT_ID]}"`);
-    expect(priority).toContain(`data-testid="lista-${HALLOWEEN_EVENT_ID}"`);
+    expect(priority).not.toContain(`href="${l.tickets[NOCHEVIEJA_EVENT_ID]}"`);
+    expect(priority).toContain(`data-testid="lista-${NOCHEVIEJA_EVENT_ID}"`);
     // «Tickets todavía no disponibles» (plan 030 T292): sin enlace a la ticketera, tampoco sin JS.
     const online = content.events.find((e) => e.ticketUrl && !e.boxOfficeOnly)!;
     expect(online.ticketsNotYet).toBe(true);
@@ -190,10 +191,10 @@ describe('the landing ready for real content (plan 007 T82)', () => {
   it('the sample content renders the muestra placeholders and marks', () => {
     const html = renderLanding(SAMPLE_CONTENT);
 
-    // P19: Halloween's real poster is in the band (plan 036 T316); with no
+    // P19: Nochevieja's real poster is in the band (2026-12-18); with no
     // poster the slot says «Cartel próximamente», with no image.
     const priority = priorityBand(html);
-    expect(priority).toContain(`src="${eventPosterPath(HALLOWEEN_EVENT_ID)}"`);
+    expect(priority).toContain(`src="${eventPosterPath(NOCHEVIEJA_EVENT_ID)}"`);
     expect(priority).not.toContain(t('priority.posterSoon'));
     const bare = priorityBand(
       renderLanding({

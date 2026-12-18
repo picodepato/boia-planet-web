@@ -43,7 +43,8 @@ const ARCILLA_NAMES: Record<string, string> = {
 const TICKET_EVENTS: [name: string, day: string, island: string][] = [
   ['HALLOWEEN IN THE CLUB', '2026-10-31', 'halloween'],
   ['ALL DAY BOIA', '2026-12-05', 'allday'],
-  ['BOIA Nochevieja', '2026-12-31', 'ultima'],
+  // Después de las campanadas: ya es 1 de enero (Álvaro, 2026-12-18).
+  ['NOCHEVIEJA · BOIA IN THE CLUB', '2027-01-01', 'ultima'],
 ];
 
 const dayInMadrid = (iso: string) =>
@@ -88,17 +89,22 @@ describe('islas y entradas del 2026-10-02 (T67)', () => {
   });
 
   it('exactamente tres eventos a la venta, en su isla y en su fecha', () => {
-    const onSale = SAMPLE_EVENTS.filter((e) => e.state === 'on_sale');
+    // La Nochevieja de día (entrada libre) no tiene isla propia ni botón de compra.
+    const daytime = SAMPLE_CONTENT.events.find((e) => e.id === 'nochevieja-daytime-2026')!;
+    expect(daytime.islandId).toBeUndefined();
+    expect(buyButtonShown(daytime, NOW)).toBe(false);
+    const onSale = SAMPLE_EVENTS.filter((e) => e.state === 'on_sale' && e.islandId);
     expect(onSale.map((e) => [e.name, dayInMadrid(e.startsAt), e.islandId])).toEqual(TICKET_EVENTS);
     // Los ids del mapa y los del contenido son los mismos.
     expect(
       Object.fromEntries(Object.entries(TICKET_ISLAND_EVENTS).map(([island, id]) => [id, island])),
     ).toEqual(TICKET_EVENT_ISLANDS);
-    for (const e of SAMPLE_CONTENT.events.filter((x) => x.state === 'on_sale')) {
-      // ALL DAY BOIA y Nochevieja: «Tickets todavía no disponibles» (T292); el botón sigue.
+    for (const e of SAMPLE_CONTENT.events.filter((x) => x.state === 'on_sale' && x.islandId)) {
+      // ALL DAY BOIA: «Tickets todavía no disponibles» (T292); el botón sigue.
       expect(canBuy(e, NOW), e.id).toBe(!e.ticketsNotYet);
       expect(buyButtonShown(e, NOW), e.id).toBe(true);
-      expect(e.priceSample, e.id).toBe(true);
+      // El precio de Nochevieja (15 € con copa premium) es real.
+      expect(e.priceSample, e.id).toBe(e.id !== 'nochevieja-2026');
       // Cada isla abre su evento (el vivo del Admin también lo liga).
       expect(eventOfPlace(objectIn('arcilla', e.islandId!))).toBe(e.id);
       expect(islandEvent(e.islandId!, SAMPLE_CONTENT.events, NOW)?.id).toBe(e.id);
@@ -115,8 +121,16 @@ describe('islas y entradas del 2026-10-02 (T67)', () => {
       NOW,
       (id) => world.objects.find((o) => eventOfPlace(o) === id)?.identity.id ?? null,
     );
-    expect(tickets.entries.map((t) => [t.event.name, t.placeId, t.buyable])).toEqual(
-      TICKET_EVENTS.map(([name, , island]) => [name, island, true]),
+    // El evento destacado de la home (Nochevieja desde el 2026-12-18) va primero: sin orden fijo.
+    const row = ([name]: unknown[]) => String(name);
+    expect(
+      tickets.entries
+        .map((t) => [t.event.name, t.placeId, t.buyable])
+        .sort((a, b) => row(a).localeCompare(row(b))),
+    ).toEqual(
+      TICKET_EVENTS.map(([name, , island]) => [name, island, true]).sort((a, b) =>
+        row(a).localeCompare(row(b)),
+      ),
     );
   });
 });

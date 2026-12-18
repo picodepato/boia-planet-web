@@ -77,7 +77,7 @@ export function sampleHomeBlocks(real: RealContent = REAL_CONTENT): AreaInput<'h
       // §37.11, frase de trabajo. [pendiente Álvaro]
       positioning: 'Música sin un único género. Cultura sin un único formato.',
     },
-    { id: 'priority', type: 'priority_event', visible: true, eventId: 'halloween-2026' },
+    { id: 'priority', type: 'priority_event', visible: true, eventId: 'nochevieja-2026' },
     { id: 'upcoming', type: 'upcoming_events', visible: true, limit: 6 },
     // «Sácate el Carnet» (plan 030 T288): el Carnet, necesario para entrar, y el WhatsApp.
     { id: 'carnet', type: 'carnet', visible: true },
@@ -142,6 +142,8 @@ export const SAMPLE_HOME_BLOCKS: AreaInput<'homeBlocks'>[] = sampleHomeBlocks();
 export const HALLOWEEN_EVENT_ID = 'halloween-2026';
 export const SONIDO_EVENT_ID = 'sonido-2026';
 export const NOCHEVIEJA_EVENT_ID = 'nochevieja-2026';
+/** La Nochevieja de día, full vinilo en Palm House (Álvaro, 2026-12-18). */
+export const NOCHEVIEJA_DAYTIME_EVENT_ID = 'nochevieja-daytime-2026';
 /** Hora de cierre de la lista de Halloween (plan 034 T308): 22:30 del 31, Europe/Madrid. */
 export const HALLOWEEN_LIST_CLOSES_AT = '2026-10-31T22:30:00+01:00';
 
@@ -204,24 +206,45 @@ const BASE_EVENTS: AreaInput<'events'>[] = [
     sample: false,
   },
   {
-    id: NOCHEVIEJA_EVENT_ID,
-    slug: NOCHEVIEJA_EVENT_ID,
-    name: 'BOIA Nochevieja',
+    // Nochevieja de día (Álvaro, 2026-12-18): full vinilo en Palm House, El
+    // Barrio, de 11:00 a 17:00, entrada libre. Sin venta ni lista: no lleva
+    // botón de compra. Isla: la común (satélite sin isla propia).
+    id: NOCHEVIEJA_DAYTIME_EVENT_ID,
+    slug: NOCHEVIEJA_DAYTIME_EVENT_ID,
+    name: 'DAYTIME · VINILOS Y SONRISAS',
     format: 'satelite',
-    // La fecha es real; las horas, de muestra.
-    startsAt: '2026-12-31T23:00:00+01:00',
-    endsAt: '2027-01-01T08:00:00+01:00',
+    startsAt: '2026-12-31T11:00:00+01:00',
+    endsAt: '2026-12-31T17:00:00+01:00',
     timeZone: 'Europe/Madrid',
-    placeLabel: 'Alicante',
+    placeLabel: 'Palm House · El Barrio, Alicante',
     state: 'on_sale',
     description:
-      'Despedimos el año con BOIA: uvas, confeti y música hasta que salga el sol del primer día.',
-    artistIds: ['rbs', 'rkvx', 'tere-ling'],
-    priceCents: 3000,
-    priceSample: true,
-    ticketUrl: `${SANDBOX}/tickets/${NOCHEVIEJA_EVENT_ID}`,
-    // Álvaro, 2026-10-14 (plan 030 T292): «Tickets todavía no disponibles».
-    ticketsNotYet: true,
+      'La Nochevieja de BOIA empieza de día: full vinilo de 11:00 a 17:00 en Palm House, en El Barrio. Con Chosenhour, BOIA Soundsystem y Nachoage. Entrada libre: loquetuqui.',
+    artistIds: ['nacho-age'],
+    sample: false,
+  },
+  {
+    // Nochevieja de noche (Álvaro, 2026-12-18): BOIA IN THE CLUB en el Kiki
+    // García (plaza San Cristóbal) después de las campanadas, 15 € con copa
+    // premium en lista; la lista se abre con tope de 100.
+    id: NOCHEVIEJA_EVENT_ID,
+    slug: NOCHEVIEJA_EVENT_ID,
+    name: 'NOCHEVIEJA · BOIA IN THE CLUB',
+    format: 'satelite',
+    series: 'boia-club',
+    // «Después de las campanadas»: la hora de fin es de muestra.
+    startsAt: '2027-01-01T00:30:00+01:00',
+    endsAt: '2027-01-01T06:00:00+01:00',
+    timeZone: 'Europe/Madrid',
+    placeLabel: 'Kiki García · Plaza San Cristóbal, Alicante',
+    state: 'on_sale',
+    description:
+      'Despedimos el año en el club, después de las campanadas: Spowy b2b RKVX y Koko b2b Stonzze. 15 € con copa premium, en lista.',
+    artistIds: ['spowy', 'rkvx', 'koko-moreno', 'stonzze'],
+    priceCents: 1500,
+    priceSample: false,
+    boxOfficeOnly: { doorPriceCents: 1500 },
+    guestList: { cap: 100, open: true },
     islandId: TICKET_EVENT_ISLANDS[NOCHEVIEJA_EVENT_ID],
     sample: false,
   },
@@ -463,23 +486,24 @@ export const SAMPLE_DISCOUNTS: AreaInput<'discounts'>[] = [
   {
     id: 'dto-naufrago',
     code: 'NAUFRAGO10',
-    // SONIDO se vende sólo en taquilla (plan 017 T199): el código va a Nochevieja.
-    label: '-10 % en BOIA Nochevieja',
-    eventId: NOCHEVIEJA_EVENT_ID,
+    // Nochevieja va en lista y sin venta online (Álvaro, 2026-12-18): el
+    // código vuelve a ALL DAY BOIA, que se vende online (plan 019 T215).
+    label: '-10 % en ALL DAY BOIA',
+    eventId: SONIDO_EVENT_ID,
     kind: 'percent',
     value: 10,
-    endsAt: '2026-12-30T23:59:00+01:00',
+    endsAt: '2026-12-04T23:59:00+01:00',
     conditions: 'Una vez por compra. Muestra: no es un código real.',
     sample: true,
   },
   {
     id: 'dto-cofre',
     code: 'COFRE5',
-    label: '5 € menos en BOIA Nochevieja',
-    eventId: 'nochevieja-2026',
+    label: '5 € menos en ALL DAY BOIA',
+    eventId: SONIDO_EVENT_ID,
     kind: 'amount',
     value: 500,
-    endsAt: '2026-12-30T23:59:00+01:00',
+    endsAt: '2026-12-04T23:59:00+01:00',
     conditions: 'Muestra: no es un código real.',
     sample: true,
   },
@@ -488,15 +512,15 @@ export const SAMPLE_DISCOUNTS: AreaInput<'discounts'>[] = [
     // si hay otro código para la misma compra, se aplica éste (prioridad).
     id: 'dto-fiestera',
     code: 'FIESTERA20',
-    // Decisión 14 del plan 019 (reunión del 2026-10-08): vale para las dos
-    // fiestas, ALL DAY BOIA y BOIA Nochevieja; lo dicen la etiqueta y las condiciones.
-    label: '-20 % en ALL DAY BOIA o BOIA Nochevieja',
+    // Decisión 14 del plan 019 (reunión del 2026-10-08): vale para las
+    // fiestas con venta online; Nochevieja va en lista desde el 2026-12-18.
+    label: '-20 % en ALL DAY BOIA',
     kind: 'percent',
     value: 20,
     priority: 10,
     endsAt: '2027-12-31T23:59:00+01:00',
     conditions:
-      'Vale para una entrada de ALL DAY BOIA o de BOIA Nochevieja. Sólo para quien rescata a la Boia Fiestera y la lleva a la Isla de Nochevieja. Muestra: no es un código real.',
+      'Vale para una entrada de ALL DAY BOIA. Sólo para quien rescata a la Boia Fiestera y la lleva a la Isla de Nochevieja. Muestra: no es un código real.',
     sample: true,
   },
 ];

@@ -5,6 +5,7 @@ import {
   HALLOWEEN_EVENT_ID,
   HALLOWEEN_LIST_CLOSES_AT,
   MemoryStorage,
+  NOCHEVIEJA_EVENT_ID,
   SONIDO_EVENT_ID,
 } from '@boia/store';
 import { createElement } from 'react';
@@ -50,8 +51,14 @@ const status = (over: Partial<Parameters<typeof listPhase>[0]> = {}) => ({
 });
 
 describe('qué fiestas van en lista', () => {
-  it('Halloween va en lista; las demás de la muestra, no', () => {
-    expect(events.filter(inListMode).map((e) => e.id)).toEqual([HALLOWEEN_EVENT_ID]);
+  it('Halloween y Nochevieja van en lista; las demás de la muestra, no', () => {
+    expect(events.filter(inListMode).map((e) => e.id)).toEqual([
+      HALLOWEEN_EVENT_ID,
+      NOCHEVIEJA_EVENT_ID,
+    ]);
+    const nochevieja = events.find((e) => e.id === NOCHEVIEJA_EVENT_ID)!;
+    expect(nochevieja.guestList).toMatchObject({ cap: 100, open: true });
+    expect(marPurchase(nochevieja)).toBe('guest_list');
     expect(marPurchase(halloween)).toBe('guest_list');
     const sonido = events.find((e) => e.id === SONIDO_EVENT_ID)!;
     expect(marPurchase(sonido)).not.toBe('guest_list');

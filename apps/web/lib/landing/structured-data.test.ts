@@ -22,11 +22,13 @@ describe('homeStructuredData', () => {
       'MusicEvent',
       'MusicEvent',
       'MusicEvent',
+      'MusicEvent',
     ]);
     expect(g.slice(2).map((e) => e.name)).toEqual([
       'HALLOWEEN IN THE CLUB',
       'ALL DAY BOIA',
-      'BOIA Nochevieja',
+      'DAYTIME · VINILOS Y SONRISAS',
+      'NOCHEVIEJA · BOIA IN THE CLUB',
     ]);
   });
 
@@ -40,16 +42,23 @@ describe('homeStructuredData', () => {
       expect(e.location['@type']).toBe('Place');
       expect(e.location.address['@type']).toBe('PostalAddress');
       expect(e.organizer).toEqual({ '@id': g[0]?.['@id'] });
+      // La Nochevieja de día es de entrada libre: sin precio ni botón, sin oferta.
+      if (e.name === 'DAYTIME · VINILOS Y SONRISAS') {
+        expect(e.offers).toBeUndefined();
+        continue;
+      }
       expect(e.offers.url).toMatch(/^https:\/\/boiaplanet\.net\//);
-      // Los precios de la muestra son de muestra (D-06): no se publican.
-      expect(e.offers.price).toBeUndefined();
-      expect(e.offers.priceCurrency).toBeUndefined();
-      // ALL DAY BOIA y Nochevieja: «Tickets todavía no disponibles» (T292).
+      // ALL DAY BOIA: «Tickets todavía no disponibles» (T292).
       expect(e.offers.availability).toBe(
-        e.name === 'HALLOWEEN IN THE CLUB'
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/PreOrder',
+        e.name === 'ALL DAY BOIA' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
       );
+      // Los precios de muestra (D-06) no se publican; el de Nochevieja es real.
+      if (e.name === 'NOCHEVIEJA · BOIA IN THE CLUB') {
+        expect(e.offers).toMatchObject({ price: '15.00', priceCurrency: 'EUR' });
+      } else {
+        expect(e.offers.price).toBeUndefined();
+        expect(e.offers.priceCurrency).toBeUndefined();
+      }
     }
   });
 

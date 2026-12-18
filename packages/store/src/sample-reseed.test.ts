@@ -2,7 +2,13 @@ import { resolvePriorityEvent, type BoiaEvent, type HomeBlock } from '@boia/cont
 import { describe, expect, it } from 'vitest';
 import { resolveEntities } from './content';
 import { SAMPLE_RESEEDS } from './sample-reseed';
-import { HALLOWEEN_EVENT_ID, SAMPLE_EVENTS, SAMPLE_HOME_BLOCKS, SONIDO_EVENT_ID } from './sample';
+import {
+  HALLOWEEN_EVENT_ID,
+  NOCHEVIEJA_EVENT_ID,
+  SAMPLE_EVENTS,
+  SAMPLE_HOME_BLOCKS,
+  SONIDO_EVENT_ID,
+} from './sample';
 import { SAMPLE_CONTENT_REVISION, SCHEMA_VERSION, emptyDoc } from './schema';
 import { STORE_KEY } from './storage';
 import { makeRepo } from './test-helpers';
@@ -92,11 +98,11 @@ describe('muestra renovada en un navegador con datos viejos (T248)', () => {
     expect(priorityOf(blocks as HomeBlock[], events as BoiaEvent[])?.name).toBe(oldAllDay.name);
   });
 
-  it('al cargar, el próximo evento es el de la muestra de hoy (Halloween)', async () => {
+  it('al cargar, el próximo evento es el de la muestra de hoy (Nochevieja)', async () => {
     const { repo } = open(staleDoc());
     const home = await repo.content.home();
     const shown = priorityOf(home.blocks, home.events);
-    expect(shown?.id).toBe(HALLOWEEN_EVENT_ID);
+    expect(shown?.id).toBe(NOCHEVIEJA_EVENT_ID);
     expect(shown?.id).toBe(priorityBlock.type === 'priority_event' ? priorityBlock.eventId : null);
     expect(home.events.map((e) => e.id)).not.toContain(oldAllDay.id);
     // El borrador viejo de Halloween tampoco queda.

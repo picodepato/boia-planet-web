@@ -1,5 +1,5 @@
 import { canBuy, doorPriceCents, eventSchema, EVENT_STATES } from '@boia/contracts';
-import { HALLOWEEN_EVENT_ID, SAMPLE_DISCOUNTS } from '@boia/store';
+import { HALLOWEEN_EVENT_ID, NOCHEVIEJA_EVENT_ID, SAMPLE_DISCOUNTS } from '@boia/store';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -23,8 +23,9 @@ const euros = (cents: number) =>
   new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(cents / 100);
 
 describe('Solo en puerta (decisión 6)', () => {
-  it('sólo Halloween es de puerta, y dice «Solo en puerta · 5 € con carnet»', () => {
-    expect(puerta.map((e) => e.id)).toEqual([HALLOWEEN_EVENT_ID]);
+  it('Halloween y Nochevieja son de puerta; Halloween dice «Solo en puerta · 5 € con carnet»', () => {
+    expect(puerta.map((e) => e.id)).toEqual([HALLOWEEN_EVENT_ID, NOCHEVIEJA_EVENT_ID]);
+    expect(boxOfficeLabel(puerta[1]!)).toBe('Solo en puerta · 15 € con carnet');
     const halloween = puerta[0]!;
     expect(eventSchema.parse(halloween).boxOfficeOnly).toEqual(halloween.boxOfficeOnly);
     const cents = doorPriceCents(halloween)!;

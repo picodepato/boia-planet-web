@@ -4,6 +4,38 @@ Dónde quedó el repo al cerrar la última sesión. Una sección por encargo, la
 más nueva arriba: `## <fecha> — encargo NN: <título>`. Se lee después de los
 documentos base y se actualiza al cerrar cada sesión.
 
+## 2026-12-18 — fuera de plan: los dos eventos reales de Nochevieja
+
+Álvaro, 2026-12-18, con los dos carteles: Nochevieja son dos fiestas.
+
+**Qué existe**
+- `nochevieja-daytime-2026`, «DAYTIME · VINILOS Y SONRISAS»: full vinilo en
+  Palm House (El Barrio, Alicante), 31-12 de 11:00 a 17:00, entrada libre
+  («loquetuqui»). Chosenhour, BOIA Soundsystem y Nachoage (sólo Nacho Age
+  está en la lista de artistas; los otros dos van en la descripción). Sin
+  isla propia, sin precio ni botón de compra.
+- `nochevieja-2026`, ahora «NOCHEVIEJA · BOIA IN THE CLUB»: Kiki García
+  (plaza San Cristóbal), después de las campanadas (`startsAt` 01-01 00:30;
+  fin 06:00, de muestra), 15 € con copa premium en lista (precio real), en
+  lista con tope 100, abierta y sin hora de cierre. Spowy b2b RKVX y Koko
+  b2b Stonzze. Sigue en la Isla de Nochevieja y es el evento destacado de
+  la home (antes, Halloween).
+- Carteles reales en `public/contenido/carteles/` (900×1200 WebP) y sus
+  imágenes para compartir en `public/og/eventos/`.
+- Los descuentos de muestra del mar (náufrago y cofre) apuntaban a
+  Nochevieja, que ya no se vende online: ahora van a ALL DAY BOIA (y ya
+  caducaron); el de la Fiestera ya no nombra Nochevieja.
+- `supabase/seeds/20261218100100_nochevieja_lista.sql`: la lista de
+  Nochevieja (tope 100, abierta) y `tickets_not_yet` a false. Aplicada en
+  `boia-planet-dev`; **en producción falta**: o se aplica esa semilla, o
+  Admin → la lista de Nochevieja: activar, tope 100, abierta. Hasta
+  entonces la ficha dice «Solo en puerta» en vez de «Apuntarse en la lista».
+
+**Comandos**: vitest (excl. db) 361 archivos, 3261 pasando y 1 omitida;
+`pnpm typecheck`, `pnpm lint`, `tools/spec/checks.sh` y `pnpm build`
+(landing 199,3 de 200 kB) con código 0. Visto en el navegador contra dev:
+las dos fichas, la home y «Apuntarse en la lista».
+
 ## 2026-11-19 — fuera de plan: el QR del Carnet a pantalla completa
 
 Por qué: en la última fiesta costó leer los QR en la puerta: el del Carnet

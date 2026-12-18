@@ -228,11 +228,12 @@ describe('ficha de evento: lo que falta, cartel de fondo, puerta y descuento (pl
 });
 
 describe('los tres eventos con entradas, cada uno en su isla (2026-10-02)', () => {
-  it('HALLOWEEN IN THE CLUB en el Kiki García, ALL DAY BOIA y BOIA Nochevieja: reales, con precio de muestra', () => {
+  it('HALLOWEEN IN THE CLUB en el Kiki García, ALL DAY BOIA y NOCHEVIEJA · BOIA IN THE CLUB: reales', () => {
     const want = [
       [HALLOWEEN_EVENT_ID, 'HALLOWEEN IN THE CLUB', '2026-10-31', 'halloween'],
       [SONIDO_EVENT_ID, 'ALL DAY BOIA', '2026-12-05', 'allday'],
-      [NOCHEVIEJA_EVENT_ID, 'BOIA Nochevieja', '2026-12-31', 'ultima'],
+      // Después de las campanadas (Álvaro, 2026-12-18).
+      [NOCHEVIEJA_EVENT_ID, 'NOCHEVIEJA · BOIA IN THE CLUB', '2027-01-01', 'ultima'],
     ];
     expect(
       want.map(([id]) => {
@@ -242,7 +243,8 @@ describe('los tres eventos con entradas, cada uno en su isla (2026-10-02)', () =
     ).toEqual(want);
     expect(halloween.placeLabel).toBe('Kiki García');
     for (const [id] of want) {
-      expect(byId(id!)).toMatchObject({ sample: false, priceSample: true });
+      // El precio de Nochevieja (15 € con copa premium, en lista) es real.
+      expect(byId(id!)).toMatchObject({ sample: false, priceSample: id !== NOCHEVIEJA_EVENT_ID });
       expect(isIslandlessSatellite(byId(id!))).toBe(false);
     }
   });

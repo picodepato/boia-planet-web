@@ -49,7 +49,7 @@ export const EVENT_POSTER_DIR = '/contenido/carteles';
 export const artistPhotoPath = (id: string) => `${ARTIST_PHOTO_DIR}/${id}.webp`;
 export const eventPosterPath = (id: string) => `${EVENT_POSTER_DIR}/${id}.webp`;
 
-/** Today: Halloween poster, WhatsApp group, Instagram and contact email are real; the rest is `muestra`. */
+/** Today: Halloween and both Nochevieja posters, WhatsApp group, Instagram and contact email are real; the rest is `muestra`. */
 export const REAL_CONTENT: RealContent = {
   links: {
     tickets: {},
@@ -61,5 +61,5 @@ export const REAL_CONTENT: RealContent = {
     artistSpotify: {},
   },
   artistPhotos: [],
-  eventPosters: ['halloween-2026'],
+  eventPosters: ['halloween-2026', 'nochevieja-2026', 'nochevieja-daytime-2026'],
 };
